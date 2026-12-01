@@ -43,7 +43,7 @@ const BOOKS_DATA = [
     themes: ["Resilience", "Sisterhood", "Identity", "Freedom"],
     summary: "Through letters to God and her sister Nettie, Celie chronicles her journey from hardship and silence in the American South to self-discovery, love, and independence.",
     quote: "I think it pisses God off if you walk by the color purple in a field somewhere and don't notice it.",
-    coverGradient: "linear-gradient(160deg,#6B427B,#C8A8D8)", coverImage: "assets/images/the-color-purple.png", epubPath: "epubs/the-color-purple.epub"
+    coverGradient: "linear-gradient(160deg,#6B427B,#C8A8D8)", coverImage: "assets/images/the-color-purple.jpg", epubPath: "epubs/the-color-purple.epub"
   },
   {
     id: "road-not-taken", title: "The Road Not Taken", author: "Robert Frost", category: "Poetry", year: "1916",
@@ -57,6 +57,6 @@ const BOOKS_DATA = [
     themes: ["Perseverance", "Pride", "Nature", "Dignity"],
     summary: "After eighty-four days without a catch, an aging Cuban fisherman named Santiago ventures far into the Gulf Stream and wages a grueling, solitary battle against a giant marlin.",
     quote: "A man can be destroyed but not defeated.",
-    coverGradient: "linear-gradient(160deg,#2B5B78,#8DB6C7)", coverImage: "assets/images/the-old-man-and-the-sea.png", epubPath: "epubs/the-old-man-and-the-sea.epub"
+    coverGradient: "linear-gradient(160deg,#2B5B78,#8DB6C7)", coverImage: "assets/images/the-old-man-and-the-sea.jpeg", epubPath: "epubs/the-old-man-and-the-sea.epub"
   },
 ];
