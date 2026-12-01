@@ -3,73 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Folio — Personal Digital Library</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- Third-party libraries: JSZip must load before epub.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
+  <title>ReadIT — Personal Digital Library</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=27" />
+  <!-- Local reader dependencies: JSZip must load before epub.js -->
+  <script src="assets/vendor/jszip.min.js"></script>
+  <script src="assets/vendor/epub.min.js"></script>
 </head>
 <body>
   <div class="app">
-    <!-- ===== Sidebar: reading stats + shelves ===== -->
+    <!-- ===== Sidebar: library navigation ===== -->
     <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">❡</span> Folio</div>
+      <div class="brand"><span class="brand-mark">❡</span> ReadIT</div>
 
-      <div class="stat-ring">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
-          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50"></circle>
-        </svg>
-        <div class="ring-label"><strong id="ringFinished">0</strong><span id="ringTotal">/ 0</span><small>finished</small></div>
-      </div>
-
-      <nav class="side-list" aria-label="Shelves">
-        <button data-tab="all" class="side-link active">All Books <span id="sideAll" class="count">0</span></button>
-        <button data-tab="reading" class="side-link">Currently Reading <span id="sideReading" class="count">0</span></button>
-        <button data-tab="to-read" class="side-link">To Read <span id="sideToRead" class="count">0</span></button>
-        <button data-tab="finished" class="side-link">Finished <span id="sideFinished" class="count">0</span></button>
+      <nav class="side-list" aria-label="Library navigation">
+        <button data-view="library" class="side-link active" type="button">My Library</button>
+        <button data-view="browse" class="side-link" type="button">Browse</button>
       </nav>
-      <p class="side-note">Progress and shelves are saved in this browser.</p>
     </aside>
 
     <!-- ===== Main column ===== -->
     <main class="main">
-      <header class="topbar">
-        <h1>My Library</h1>
-        <label class="btn btn-primary upload-btn" for="epubUpload">+ Upload / Open Local EPUB</label>
-        <input type="file" id="epubUpload" accept=".epub" hidden />
+      <header id="mainTopbar" class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">My Library</h1>
+          <p id="viewHint" class="view-hint" hidden></p>
+        </div>
+        <div id="viewSummary" class="view-summary">
+          <input type="search" id="searchInput" class="search" placeholder="Search title, author or theme…" aria-label="Search" />
+        </div>
       </header>
 
-      <!-- Continue reading strip -->
-      <section id="continueSection" class="continue" hidden>
-        <h2 class="section-title">Continue reading</h2>
-        <div id="continueRow" class="continue-row"></div>
+      <section id="detailsPage" class="details-page" hidden>
+        <button id="detailsBack" class="btn details-back" type="button">← Back to library</button>
+        <div id="detailsPageBody"></div>
       </section>
 
-      <!-- Tabs, search -->
-      <section class="controls">
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="all" role="tab">All Books <span class="count" id="tabAll">0</span></button>
-          <button class="tab" data-tab="reading" role="tab">Currently Reading <span class="count" id="tabReading">0</span></button>
-          <button class="tab" data-tab="to-read" role="tab">To Read <span class="count" id="tabToRead">0</span></button>
-          <button class="tab" data-tab="finished" role="tab">Finished <span class="count" id="tabFinished">0</span></button>
-        </div>
-        <input type="search" id="searchInput" class="search" placeholder="Search title, author or theme…" aria-label="Search" />
-      </section>
+      <div id="libraryContent">
+        <!-- Continue reading strip -->
+        <section id="continueSection" class="continue" hidden>
+          <h2 class="section-title">Continue reading</h2>
+          <div id="continueRow" class="continue-row"></div>
+        </section>
 
-      <div id="categoryPills" class="pills" aria-label="Categories"></div>
+        <!-- Tabs, search -->
+        <section id="libraryControls" class="controls">
+          <div id="statusTabs" class="tabs" role="tablist">
+            <button class="tab active" data-tab="all" role="tab">All Books <span class="count" id="tabAll">0</span></button>
+            <button class="tab" data-tab="reading" role="tab">Currently Reading <span class="count" id="tabReading">0</span></button>
+            <button class="tab" data-tab="to-read" role="tab">To Read <span class="count" id="tabToRead">0</span></button>
+            <button class="tab" data-tab="finished" role="tab">Finished <span class="count" id="tabFinished">0</span></button>
+          </div>
+        </section>
 
-      <section id="bookGrid" class="grid" aria-live="polite"></section>
-      <p id="emptyState" class="empty" hidden>No books match your filters.</p>
+        <div id="categoryPills" class="pills" aria-label="Categories"></div>
+
+        <section id="bookGrid" class="grid" aria-live="polite"></section>
+        <div id="emptyState" class="empty" hidden></div>
+      </div>
     </main>
-  </div>
-
-  <!-- ===== Details modal ===== -->
-  <div id="detailsModal" class="modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
-      <button class="icon-btn modal-close" data-close="detailsModal" aria-label="Close">✕</button>
-      <div id="detailsBody"></div>
-    </div>
   </div>
 
   <!-- ===== Reader modal ===== -->
@@ -96,6 +87,7 @@
         <div class="viewer-wrap">
           <div id="viewer"></div>
           <div id="readerMessage" class="reader-message" hidden></div>
+          <div id="pageTurn" class="page-turn" aria-hidden="true" hidden></div>
         </div>
       </div>
 
@@ -110,7 +102,7 @@
     </div>
   </div>
 
-  <script src="books.js"></script>
-  <script src="app.js"></script>
+  <script src="assets/js/books.js?v=6"></script>
+  <script src="assets/js/app.js?v=37"></script>
 </body>
 </html>
